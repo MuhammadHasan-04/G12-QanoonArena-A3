@@ -1,0 +1,19 @@
+{
+  "run_id": "G12_M0+A0_test_s13_20261130-201345",
+  "group_id": "G12",
+  "config": "M0+A0",
+  "memory": "M0",
+  "adapter": "A0",
+  "seed": 13,
+  "split": "test",
+  "config_hash": "f1c935f7080e",
+  "adapter_hash": "none",
+  "backend": "hf",
+  "prompt_hash": "20043fdea53f",
+  "corpus_hash": "6e449a2a1669",
+  "n_sessions": 371,
+  "wall_clock_s": 9920.0,
+  "python": "3.13.16",
+  "summary": {},
+  "warning": ""
+}
