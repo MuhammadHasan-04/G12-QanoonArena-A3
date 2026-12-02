@@ -1,0 +1,31 @@
+{
+  "run_id": "G12_M2+A1_dev_s13_20261201-155050",
+  "group_id": "G12",
+  "config": "M2+A1",
+  "memory": "M2",
+  "adapter": "A1",
+  "seed": 13,
+  "split": "dev",
+  "config_hash": "f1c935f7080e",
+  "adapter_hash": "64cdcd95ffa3",
+  "backend": "hf",
+  "prompt_hash": "20043fdea53f",
+  "corpus_hash": "6e449a2a1669",
+  "n_sessions": 100,
+  "wall_clock_s": 2763.9,
+  "python": "3.13.16",
+  "summary": {
+    "score": 92.85,
+    "accuracy": 0.86,
+    "citation_f1": 0.9625,
+    "abstain_f1": 1.0,
+    "memory_recall": 0.9,
+    "efficiency": 1.0,
+    "tokens_per_turn": 1347.3,
+    "latency_p50_ms": 8970,
+    "latency_p95_ms": 17769,
+    "ungrounded_rate": 0,
+    "n_turns": 100
+  },
+  "warning": ""
+}
