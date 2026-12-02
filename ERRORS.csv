@@ -1,0 +1,61 @@
+config,seed,session_id,turn,code,secondary_code,note
+M0+A0,13,DEV-T1-0010,1,E1,,"gold ['PPC-332'] not in retrieved ['PPC-337I', 'PPC-337G', 'PPC-397', 'PPC-336B', 'PPC-337J']"
+M0+A0,2026,DEV-T3-0049,4,E3,,"memory turn: gold ['PPC-300'] not in retrieved ['SHC-122208', 'SHC-122208', 'SHC-146109', 'SHC-142284', 'SHC-146109']; fact from turn [1] not used"
+M0+A0,13,DEV-T2-0040,1,E5,,gold ['SHC-144660'] retrieved but cited []
+M0+A0,13,DEV-T5-0091,1,E6,,answered citing ['CPC-113'] but gold is abstain
+M0+A0,42,DEV-T4-0061,4,E7,,abstained; gold ['PPC-17'] was not retrieved
+M0+A0,13,DEV-T4-0078,4,E3,,"memory turn: gold ['PPC-338H'] not in retrieved ['SHC-122208', 'SHC-135973', 'SHC-122208', 'SHC-140895', 'SHC-137410']; fact from turn [1] not used"
+M0+A0,2026,DEV-T1-0002,1,E5,,gold ['TPA-63'] retrieved but cited ['TPA-70']
+M0+A0,42,DEV-T3-0056,4,E7,,abstained; gold ['AA-33'] was not retrieved
+M0+A0,42,DEV-T3-0047,5,E3,,"memory turn: gold ['CA-145'] not in retrieved ['SHC-122208', 'SHC-122208', 'SHC-138431', 'SHC-147751', 'SHC-106015']; fact from turn [1] not used"
+M0+A0,42,DEV-T2-0033,1,E5,,cited ['SHC-149333']; answer missed keywords ['302']
+M0+A0,13,DEV-T4-0071,5,E7,,abstained; gold ['PPC-230'] was not retrieved
+M0+A1,13,DEV-T1-0010,1,E1,,"gold ['PPC-332'] not in retrieved ['PPC-337I', 'PPC-337G', 'PPC-397', 'PPC-336B', 'PPC-337J']"
+M0+A1,2026,DEV-T4-0077,4,E3,,"memory turn: gold ['TPA-76'] not in retrieved ['SHC-122208', 'SHC-122208', 'PPC-272', 'SHC-146109', 'SHC-106015']; fact from turn [1] not used"
+M0+A1,42,DEV-T2-0025,1,E5,,cited ['SHC-140702']; answer missed keywords ['149']
+M0+A1,2026,DEV-T4-0074,4,E3,,"memory turn: gold ['CPC-96'] not in retrieved ['SHC-145906', 'SHC-135973', 'SHC-137410', 'SHC-106015', 'SHC-107895']; fact from turn [1] not used"
+M0+A1,42,DEV-T2-0023,1,E5,,"cited ['SHC-125697']; answer missed keywords ['17', '365']"
+M0+A1,2026,DEV-T4-0072,5,E3,,"memory turn: gold ['TPA-65'] not in retrieved ['SHC-145906', 'SHC-135973', 'SHC-137410', 'SHC-106015', 'SHC-107895']; fact from turn [1] not used"
+M0+A1,2026,DEV-T2-0037,1,E5,,cited ['SHC-113356']; answer missed keywords ['468']
+M0+A1,42,DEV-T2-0033,1,E5,,cited ['SHC-149333']; answer missed keywords ['302']
+M0+A1,2026,DEV-T4-0066,4,E3,,"memory turn: gold ['TPA-5'] not in retrieved ['SHC-135973', 'PPC-272', 'PPC-272', 'SHC-137410', 'SHC-126461']; fact from turn [1] not used"
+M0+A1,42,DEV-T2-0029,1,E5,,cited ['SHC-142008']; answer missed keywords ['382']
+M0+A1,13,DEV-T4-0071,5,E3,,"memory turn: gold ['PPC-230'] not in retrieved ['SHC-145906', 'SHC-106015', 'SHC-107895', 'PPC-272', 'PPC-440']; fact from turn [1] not used"
+M2+A0,13,DEV-T1-0010,1,E1,,"gold ['PPC-332'] not in retrieved ['PPC-337I', 'PPC-337G', 'PPC-397', 'PPC-336B', 'PPC-337J']"
+M2+A0,2026,DEV-T4-0069,4,E2,,cited ['AA-18'] correctly but answer missed keywords ['2001']
+M2+A0,13,DEV-T3-0049,4,E3,,"memory turn: gold ['PPC-300'] not in retrieved ['PPC-317', 'PPC-315', 'PPC-316', 'PPC-328', 'PPC-312']; fact from turn [1] not used"
+M2+A0,13,DEV-T2-0029,1,E5,,gold ['SHC-142008'] retrieved but cited []
+M2+A0,2026,DEV-T5-0091,1,E6,,answered citing ['CPC-113'] but gold is abstain
+M2+A0,42,DEV-T4-0078,4,E2,,cited ['PPC-338H'] correctly but answer missed keywords ['1997']
+M2+A0,2026,DEV-T3-0054,5,E5,,gold ['PPC-124A'] retrieved but cited ['PPC-390']
+M2+A0,2026,DEV-T4-0070,4,E2,,cited ['AA-27'] correctly but answer missed keywords ['1964']
+M2+A0,13,DEV-T2-0031,1,E5,,cited ['SHC-150237']; answer missed keywords ['allowed']
+M2+A1,42,DEV-T1-0010,1,E1,,"gold ['PPC-332'] not in retrieved ['PPC-337I', 'PPC-337G', 'PPC-397', 'PPC-336B', 'PPC-337J']"
+M2+A1,13,DEV-T4-0065,5,E2,,cited ['CPC-104'] correctly but answer missed keywords ['2016']
+M2+A1,13,DEV-T3-0049,4,E3,,"memory turn: gold ['PPC-300'] not in retrieved ['PPC-317', 'PPC-315', 'PPC-316', 'PPC-328', 'PPC-312']; fact from turn [1] not used"
+M2+A1,2026,DEV-T2-0031,1,E5,,cited ['SHC-150237']; answer missed keywords ['allowed']
+M2+A1,42,DEV-T4-0063,5,E8,,output was not valid JSON
+M2+A1,42,DEV-T4-0078,4,E2,,cited ['PPC-338H'] correctly but answer missed keywords ['1997']
+M2+A1,2026,DEV-T2-0033,1,E5,,cited ['SHC-149333']; answer missed keywords ['302']
+M2+A1,42,DEV-T2-0027,1,E5,,"cited ['SHC-103928']; answer missed keywords ['21', '467']"
+M0+A0,13,DEV-T3-0042,5,E7,,abstained; gold ['PPC-338E'] was not retrieved
+M0+A0,42,DEV-T3-0051,5,E7,,abstained; gold ['PPC-65'] was not retrieved
+M0+A1,42,DEV-T4-0068,5,E3,,"memory turn: gold ['PPC-400'] not in retrieved ['SHC-145906', 'SHC-106015', 'SHC-107895', 'PPC-272', 'PPC-440']; fact from turn [1] not used"
+M0+A1,2026,DEV-T4-0080,5,E3,,"memory turn: gold ['PPC-316'] not in retrieved ['SHC-145906', 'SHC-106015', 'SHC-107895', 'PPC-272', 'PPC-440']; fact from turn [1] not used"
+M0+A0,42,DEV-T2-0039,1,E5,,gold ['SHC-138276'] retrieved but cited []
+M2+A0,13,DEV-T2-0023,1,E5,,"cited ['SHC-125697']; answer missed keywords ['17', '365']"
+M0+A0,2026,DEV-T4-0072,5,E7,,abstained; gold ['TPA-65'] was not retrieved
+M0+A1,13,DEV-T3-0055,5,E3,,"memory turn: gold ['CPC-141'] not in retrieved ['SHC-122208', 'SHC-122208', 'SHC-146109', 'SHC-137410', 'SHC-146109']; fact from turn [1] not used"
+M0+A0,42,DEV-T2-0029,1,E5,,gold ['SHC-142008'] retrieved but cited []
+M0+A1,42,DEV-T4-0073,4,E3,,"memory turn: gold ['PPC-238'] not in retrieved ['SHC-145906', 'SHC-106015', 'SHC-107895', 'PPC-272', 'PPC-440']; fact from turn [1] not used"
+M2+A0,2026,DEV-T4-0064,4,E2,,cited ['PPC-377B'] correctly but answer missed keywords ['2018']
+M0+A1,2026,DEV-T4-0070,4,E3,,"memory turn: gold ['AA-27'] not in retrieved ['SHC-122208', 'SHC-122208', 'PPC-272', 'SHC-146109', 'SHC-106015']; fact from turn [1] not used"
+M0+A0,42,DEV-T4-0066,4,E7,,abstained; gold ['TPA-5'] was not retrieved
+M0+A1,13,DEV-T3-0042,5,E3,,"memory turn: gold ['PPC-338E'] not in retrieved ['SHC-122208', 'SHC-122208', 'PPC-171D', 'SHC-142284', 'SHC-146109']; fact from turn [1] not used"
+M0+A0,2026,DEV-T3-0057,4,E7,,abstained; gold ['TPA-130'] was not retrieved
+M0+A1,2026,DEV-T3-0043,5,E3,,"memory turn: gold ['CA-173'] not in retrieved ['SHC-122208', 'SHC-122208', 'SHC-138431', 'CA-17', 'SHC-148688']; fact from turn [1] not used"
+M0+A1,2026,DEV-T3-0058,5,E3,,"memory turn: gold ['TPA-63'] not in retrieved ['SHC-146109', 'SHC-122208', 'SHC-122208', 'SHC-146109', 'TPA-77']; fact from turn [1] not used"
+M2+A0,2026,DEV-T1-0002,1,E5,,gold ['TPA-63'] retrieved but cited ['TPA-70']
+M2+A1,2026,DEV-T4-0074,4,E5,,gold ['CPC-96'] retrieved but cited ['CPC-136']
+M0+A1,13,DEV-T3-0041,5,E3,,"memory turn: gold ['PPC-86'] not in retrieved ['SHC-122208', 'SHC-122208', 'SHC-138431', 'SHC-147751', 'SHC-106015']; fact from turn [1] not used"
+M0+A1,42,DEV-T3-0044,4,E3,,"memory turn: gold ['SRA-26'] not in retrieved ['SHC-122208', 'SHC-122208', 'SHC-147751', 'SHC-147751', 'SHC-146109']; fact from turn [1] not used"
