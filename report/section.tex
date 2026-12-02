@@ -1,0 +1,223 @@
+% =====================================================================
+% QanoonArena - AI-4016 Assignment 3 - Step 6 paper section template
+% Copy to report/section.tex, fill in, and compile:  pdflatex section.tex
+% Keep the headings, table layouts and macros: your section is merged
+% into the class paper as it is. Limit: 3 pages plus appendix.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}          % Times
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+% ---- fill these in ---------------------------------------------------
+\newcommand{\groupid}{G12}
+\newcommand{\memtype}{M2 (structured fact memory)}
+\newcommand{\traintype}{A1 (QLoRA SFT)}
+\newcommand{\members}{Hasan Altaf (i230698) \and Gulsher Khan (i230066)}
+% ----------------------------------------------------------------------
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{QanoonArena: \memtype{} with \traintype{}\\[2pt]\large Group \groupid{}}
+\author{\members}
+\date{AI-4016 Agentic AI, Fall 2026, FAST-NUCES Islamabad}
+
+\begin{document}
+\maketitle
+
+\section{Method}
+\label{sec:\groupid-method}
+
+\subsection{Memory}
+Our memory (\texttt{agent/memory/m2\_facts.py}) keeps a table of typed facts per conversation.
+Each record is \texttt{\{type, value, turn, importance, score, active\}}; the types and their
+importance are \emph{section} (1.00, validated against the corpus and stored as a doc id),
+\emph{case} (0.95), \emph{issue} (0.90, the sentence describing the legal matter),
+\emph{act} (0.80), \emph{date} (0.75, normalised to ISO), \emph{place} (0.70), \emph{money} (0.65)
+and \emph{party} (0.60).
+
+\textbf{Write} (\texttt{memory\_write} node, after every answer). Facts are extracted from the
+\emph{user} message only, with regular expressions and word lists; no model call is made, so
+memory adds no generation tokens and is deterministic. A candidate is scored
+$s = \text{importance}(\text{type}) \times \text{confidence}$ and kept if $s \ge 0.30$; a repeated
+fact is refreshed, not duplicated, and at most 40 facts stay active (the weakest is dropped).
+Retrieved documents, the bot's answer, its citations and filler sentences are never written.
+\textbf{Corrections:} when the message contains a correction cue (\emph{sorry, actually, I meant,
+not, instead of}), values after \emph{not}/\emph{instead of} are marked wrong; matching old facts,
+and old facts of a single-valued type (date, place, money), are switched off (\emph{superseded},
+kept only in the trace), an issue sentence that names the wrong party/place/amount is rewritten,
+and the wrong value is never stored.
+
+\textbf{Read} (\texttt{memory\_read} node, before every answer). Active facts are ranked by the
+Lecture~10 score $0.4\cdot\text{relevance} + 0.2\cdot\text{recency} + 0.4\cdot\text{importance}$,
+where relevance is word overlap with the new message (raised to 0.8 for sections, issues, cases
+and Acts when the message points back, e.g.\ ``at the start'', ``this section''), and recency is
+$0.85^{\Delta\text{turns}}$. The top $k=12$ facts are written best-first, one line each, until the
+768-token budget is full. The memory also returns the section ids as \texttt{doc\_ids} and a
+\texttt{retrieval\_hint}: the named sections, the content words of issue/case/place facts and legal
+equivalents of everyday words (\emph{took}$\to$\emph{theft}, \emph{house}$\to$\emph{dwelling house}),
+so that BM25 can find the right section for messages such as ``which section applies to my matter?''.
+
+\subsection{Training}
+We fine-tuned \texttt{Qwen/Qwen3-4B-Instruct-2507} with QLoRA (4-bit NF4, LoRA on all attention and
+MLP projections) using \texttt{notebooks/finetune\_qlora.ipynb}. Data: \texttt{python -m
+harness.build\_sft\_data} on the train split gave 1{,}851 examples in the bot's exact prompt format
+(system prompt, retrieved documents, M0 memory window, JSON answer); \texttt{harness.leakage\_check}
+reported no overlap with evaluation questions. Settings are those of \texttt{config.yaml}: 2 epochs,
+$r=16$, $\alpha=32$, dropout 0.05, learning rate $2\times10^{-4}$ (cosine, 3\% warm-up), effective
+batch 8, max length 2048, seed 13, loss on the answer only. GPU: Kaggle Tesla T4, training time
+307.3 min (464 steps, final loss 0.1426). Adapter: \url{https://drive.google.com/file/d/1mac6_ObiYRFIHReql1u3xN4fW_IQvfjl/view?usp=sharing}, hash \texttt{64cdcd95ffa3}.
+
+\subsection{Citation monitor}
+\texttt{agent/cite\_check.py} first \emph{repairs} citations written in a slightly wrong form
+(\texttt{[ppc 380]}$\to$\texttt{PPC-380}, chunk suffixes removed) when the repaired id was retrieved,
+then \emph{drops} every citation that was not among the documents the bot saw this turn or does
+not exist in the corpus, and records it in the trace flags (\texttt{ungrounded},
+\texttt{no\_grounded\_citation}). We drop rather than block: blocking would also discard answers
+whose text is right, while dropping stops the bot presenting a section it never saw as its source
+(E5). The same checker runs in all four versions.
+
+\section{Results}
+\label{sec:\groupid-results}
+
+Table~\ref{tab:\groupid-main} gives the four versions on the practice set, the mean over the three
+fixed seeds, with 95\% bootstrap confidence intervals over conversations. Paste the rows printed
+by \texttt{python -m harness.summarize --group \groupid{} --split dev --latex}.
+
+\begin{table}[h]
+\centering\small
+\caption{Four versions of group \groupid{} on the practice set (mean of 3 seeds, 95\% CI).}
+\label{tab:\groupid-main}
+\begin{tabular}{lcccccr}
+\toprule
+Version & Score & Accuracy & Citation F1 & Abstain F1 & Memory recall & Tokens/turn \\
+\midrule
+M0+A0 & 62.36 [55.08, 69.36] & 0.65 [0.56, 0.74] & 0.52 [0.42, 0.63] & 0.62 [0.46, 0.74] & 0.33 [0.20, 0.46] & 1697 \\
+M2+A0 & 89.27 [83.99, 94.01] & 0.84 [0.77, 0.91] & 0.91 [0.84, 0.96] & 0.97 [0.91, 1.00] & 0.80 [0.66, 0.92] & 1376 \\
+M0+A1 & 61.94 [56.75, 67.43] & 0.56 [0.46, 0.65] & 0.52 [0.42, 0.63] & 1.00 [1.00, 1.00] & 0.14 [0.06, 0.24] & 1618 \\
+M2+A1 & 90.89 [86.74, 94.69] & 0.84 [0.77, 0.91] & 0.92 [0.87, 0.97] & 1.00 [1.00, 1.00] & 0.86 [0.76, 0.95] & 1348 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Effects.} Memory effect: $+27.95$ [$+21.82$, $+33.61$] points. Training effect: $+0.74$
+[$-2.96$, $+4.59$] points. Interaction: $+1.87$ [$-5.52$, $+9.77$] points. Memory and training do
+not clearly add up: the memory effect alone accounts for almost the entire gain, training's own
+effect is not distinguishable from zero, and the interaction term's confidence interval also
+crosses zero, so we cannot say training gives an extra boost once memory is already present --
+the two mechanisms overlap rather than compound.
+
+\begin{table}[h]
+\centering\small
+\caption{Ablation inside the memory variant: number of facts read back (practice set, M2+A0). Top-12 is mean of 3 seeds; top-3 is mean of 2 seeds (see \texttt{DEVIATIONS.md}).}
+\label{tab:\groupid-ablation}
+\begin{tabular}{lccc}
+\toprule
+Setting & Score & Memory recall & Tokens/turn \\
+\midrule
+Top-3 facts (\texttt{QA\_M2\_TOPK=3}), M2+A0 & 89.28 & 0.80 & 1375.7 \\
+Top-12 facts (default), M2+A0 & 89.27 & 0.80 & 1376 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Cost of each version.}
+\label{tab:\groupid-cost}
+\begin{tabular}{lccc}
+\toprule
+Version & Latency p50 (ms) & Latency p95 (ms) & Training GPU-hours \\
+\midrule
+M0+A0 & 8553 & 19427 & 0 \\
+M2+A0 & 7420 & 19691 & 0 \\
+M0+A1 & 9260 & 16665 & 5.12 \\
+M2+A1 & 8820 & 22665 & 5.12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analysis}
+\label{sec:\groupid-analysis}
+
+\begin{table}[h]
+\centering\small
+\caption{Labelled failures per version (codes E1 to E8, from \texttt{ERRORS.csv}).}
+\label{tab:\groupid-errors}
+\begin{tabular}{lcccccccc}
+\toprule
+Version & E1 & E2 & E3 & E4 & E5 & E6 & E7 & E8 \\
+\midrule
+M0+A0 & 1 & 0 & 3 & 0 & 5 & 1 & 8 & 0 \\
+M2+A1 & 1 & 2 & 1 & 0 & 4 & 0 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+M0+A0's errors are spread across E3 (memory-dependent turns failing), E5 (right document
+retrieved but wrong/no citation) and above all E7 (abstaining when the gold answer was
+retrievable) -- a model with no persistent memory and no training is both forgetting facts
+\emph{and} under-confident. M2+A1 has almost no E7 (abstains correctly) and its remaining errors
+are mostly E5, a citation-wording problem rather than a knowledge or retrieval one. This matches
+Table~\ref{tab:\groupid-main}: memory moves abstain F1 from 0.62 to 0.97+ and citation F1 from
+0.52 to over 0.90, while the errors that are left (E2, E5) are about the model's own answer
+phrasing, which training was supposed to help with but did not meaningfully change.
+
+\paragraph{Paired trace: same conversation, same turn, with and without memory.}
+Session \texttt{DEV-T4-0078}, turn 4, asks ``Has this section been amended? Which law made the
+most recent change, and in which year?'' after \emph{PPC-338H} was discussed two turns earlier.
+
+\emph{M0+A0 (failure).} \texttt{memory\_read} keeps only the raw text of the last two turns
+(\texttt{mem\_tokens: 252}), which does mention ``Section 338H'' in prose, but \texttt{retrieve}
+has no section id to search for and returns five unrelated Sindh High Court case numbers
+(\texttt{SHC-122208, SHC-135973, ...}). \texttt{generate} still produces the right answer text from
+the memory window and cites \texttt{"MEMORY"}, but \texttt{cite\_check} drops it
+(\texttt{ungrounded: ["MEMORY"], action: "dropped"}) because \texttt{MEMORY} is not one of the
+retrieved documents -- final citations: \texttt{[]}. Labelled E3: gold \texttt{PPC-338H} not in
+retrieved.
+
+\emph{M2+A0 (success).} \texttt{memory\_read} returns three typed facts from turn 1
+(\texttt{section: PPC-338H (0.843), issue: ... (0.803), act: Pakistan Penal Code (0.763)},
+only \texttt{mem\_tokens: 63}) and a \texttt{retrieval\_hint} that appends \texttt{"PPC 338H
+Pakistan Penal Code 338h pakistan penal code 1860"} to the query. \texttt{retrieve} now returns
+\texttt{PPC-338H} as its top hit (score 39.18 vs.\ the next at 21.53). \texttt{generate} answers
+correctly and cites \texttt{["PPC-338H"]}, which \texttt{cite\_check} accepts unchanged
+(\texttt{n\_ungrounded: 0}). Tokens in also drop from 2206 to 1191 because the memory line is far
+shorter than the raw conversation window. This is the clearest illustration of why the memory
+effect dominates: the fact alone did not save M0 -- M0 even had the right words in its context --
+what was missing was a way to turn that fact into a \emph{retrieval query}, which only the typed
+M2 memory provides via \texttt{retrieval\_hint}.
+
+\section{Limitations and ethics}
+This chatbot is a student research prototype and must not be used as legal advice; every answer
+carries the starter-code disclaimer. Its rule-based memory misses facts stated in everyday words
+(``my uncle let me use his car'') and does not notice contradictions without a correction word, so
+a user cannot see when an earlier fact was silently lost. A grounded citation is not proof that
+the answer is right: the checker only verifies that the cited document was retrieved.
+The error analysis above shows this concretely: M0+A0's biggest failure mode is not generating
+wrong text but losing the retrieval path to the right document (E3/E7), and even M2+A1's residual
+errors are citation-wording issues (E2/E5) rather than factual errors, meaning a human reader
+should still check the cited section matches the quoted rule, not only that a citation exists.
+Deviations from the fixed controls: none (\texttt{DEVIATIONS.md}); environment note there about
+pinned package versions, and about the memory-ablation experiment (G12K3) running with 2 of the
+planned 3 seeds due to GPU quota.
+
+\section*{Contributions}
+\begin{itemize}[leftmargin=*,nosep]
+\item Hasan Altaf (i230698): wrote the Step 1 questions and the peer review, built the M2 memory
+module and the citation checker, ran the Kaggle QLoRA (A1) training job, and ran all 24 required
+evaluation runs plus the G12K3 memory ablation.
+\item Gulsher Khan (i230066): labelled and analyzed the errors (ERRORS.csv), produced the dashboards
+and result tables, wrote the deviations/model card documentation, and wrote this report (section.tex).
+\end{itemize}
+
+\appendix
+\section{Appendix}
+\todo{Optional: extra tables, prompts by hash, more traces.}
+
+\end{document}

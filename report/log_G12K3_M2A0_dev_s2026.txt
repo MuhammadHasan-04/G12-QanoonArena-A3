@@ -1,0 +1,78 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<04:27,  1.48it/s]Loading weights:   1%|          | 3/398 [00:00<01:26,  4.56it/s]Loading weights:   2%|▏         | 9/398 [00:00<00:26, 14.82it/s]Loading weights:   4%|▍         | 15/398 [00:01<00:16, 23.91it/s]Loading weights:   6%|▋         | 25/398 [00:01<00:09, 39.06it/s]Loading weights:   8%|▊         | 31/398 [00:01<00:08, 43.16it/s]Loading weights:   9%|▉         | 37/398 [00:01<00:07, 46.32it/s]Loading weights:  12%|█▏        | 47/398 [00:01<00:06, 56.40it/s]Loading weights:  14%|█▎        | 54/398 [00:01<00:05, 58.47it/s]Loading weights:  15%|█▌        | 61/398 [00:01<00:06, 53.47it/s]Loading weights:  18%|█▊        | 70/398 [00:01<00:05, 58.27it/s]Loading weights:  20%|██        | 80/398 [00:02<00:04, 64.68it/s]Loading weights:  22%|██▏       | 87/398 [00:02<00:04, 64.45it/s]Loading weights:  24%|██▎       | 94/398 [00:02<00:05, 57.92it/s]Loading weights:  26%|██▌       | 103/398 [00:02<00:04, 62.09it/s]Loading weights:  28%|██▊       | 113/398 [00:02<00:04, 67.70it/s]Loading weights:  30%|███       | 120/398 [00:02<00:04, 66.77it/s]Loading weights:  32%|███▏      | 127/398 [00:02<00:04, 59.06it/s]Loading weights:  34%|███▍      | 136/398 [00:02<00:04, 62.13it/s]Loading weights:  37%|███▋      | 146/398 [00:03<00:03, 67.02it/s]Loading weights:  38%|███▊      | 153/398 [00:03<00:03, 66.30it/s]Loading weights:  40%|████      | 160/398 [00:03<00:04, 58.77it/s]Loading weights:  42%|████▏     | 169/398 [00:03<00:03, 62.46it/s]Loading weights:  45%|████▍     | 179/398 [00:03<00:03, 67.87it/s]Loading weights:  47%|████▋     | 186/398 [00:03<00:03, 66.99it/s]Loading weights:  48%|████▊     | 193/398 [00:03<00:03, 58.94it/s]Loading weights:  51%|█████     | 202/398 [00:03<00:03, 62.82it/s]Loading weights:  53%|█████▎    | 212/398 [00:04<00:02, 67.84it/s]Loading weights:  55%|█████▌    | 219/398 [00:04<00:02, 67.00it/s]Loading weights:  57%|█████▋    | 226/398 [00:04<00:02, 59.38it/s]Loading weights:  59%|█████▉    | 235/398 [00:04<00:02, 62.62it/s]Loading weights:  62%|██████▏   | 245/398 [00:04<00:02, 67.51it/s]Loading weights:  63%|██████▎   | 252/398 [00:04<00:02, 66.32it/s]Loading weights:  65%|██████▌   | 259/398 [00:04<00:02, 58.23it/s]Loading weights:  67%|██████▋   | 268/398 [00:04<00:02, 62.35it/s]Loading weights:  70%|██████▉   | 278/398 [00:05<00:01, 67.62it/s]Loading weights:  72%|███████▏  | 285/398 [00:05<00:01, 67.09it/s]Loading weights:  73%|███████▎  | 292/398 [00:05<00:01, 59.40it/s]Loading weights:  76%|███████▌  | 301/398 [00:05<00:01, 63.14it/s]Loading weights:  78%|███████▊  | 311/398 [00:05<00:01, 65.73it/s]Loading weights:  80%|███████▉  | 318/398 [00:05<00:01, 64.77it/s]Loading weights:  82%|████████▏ | 325/398 [00:05<00:01, 57.48it/s]Loading weights:  84%|████████▎ | 333/398 [00:06<00:01, 62.80it/s]Loading weights:  85%|████████▌ | 340/398 [00:06<00:00, 62.89it/s]Loading weights:  87%|████████▋ | 347/398 [00:06<00:00, 56.89it/s]Loading weights:  89%|████████▉ | 356/398 [00:06<00:00, 61.12it/s]Loading weights:  92%|█████████▏| 366/398 [00:06<00:00, 66.51it/s]Loading weights:  94%|█████████▎| 373/398 [00:06<00:00, 65.94it/s]Loading weights:  95%|█████████▌| 380/398 [00:06<00:00, 58.25it/s]Loading weights:  98%|█████████▊| 389/398 [00:06<00:00, 61.76it/s]Loading weights: 100%|██████████| 398/398 [00:06<00:00, 56.90it/s]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py", line 293, in __getattr__
+    return self.data[item]
+           ~~~~~~~~~^^^^^^
+KeyError: 'shape'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/kaggle/working/qanoonarena/harness/evaluate.py", line 161, in <module>
+    main()
+    ~~~~^^
+  File "/kaggle/working/qanoonarena/harness/evaluate.py", line 157, in main
+    run(args)
+    ~~~^^^^^^
+  File "/kaggle/working/qanoonarena/harness/evaluate.py", line 86, in run
+    ans, info = agent.respond(sid, ti, turn["user"], **trace_attrs)
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/qanoonarena/agent/graph.py", line 152, in respond
+    out = self.graph.invoke({"session_id": session_id, "turn": turn, "user_msg": user_msg})
+  File "/usr/local/lib/python3.13/dist-packages/langgraph/pregel/main.py", line 4001, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/langgraph/pregel/main.py", line 3058, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/langgraph/pregel/_runner.py", line 208, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/langgraph/pregel/_retry.py", line 617, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/langgraph/_internal/_runnable.py", line 707, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/langgraph/_internal/_runnable.py", line 447, in invoke
+    ret = self.func(*args, **kwargs)
+  File "/kaggle/working/qanoonarena/agent/graph.py", line 109, in generate
+    raw, tin, tout = self.backend.generate(messages, self.seed)
+                     ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/qanoonarena/harness/backends.py", line 114, in generate
+    out = self.model.generate(
+        ids, max_new_tokens=d["max_new_tokens"], do_sample=d["temperature"] > 0,
+        temperature=d["temperature"], top_p=d["top_p"], pad_token_id=self.tok.eos_token_id,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/generation/utils.py", line 2829, in generate
+    batch_size = inputs_tensor.shape[0]
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/tokenization_utils_base.py", line 295, in __getattr__
+    raise AttributeError
+AttributeError
+During task with name 'generate' and id 'd036ec35-d5a5-68cc-569c-d9883507d844'

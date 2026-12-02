@@ -1,0 +1,86 @@
+[08:18] GPU0 start  train A1
+[08:18] GPU1 start  G12 M2+A0 test s13
+[08:19] GPU1 finish G12 M2+A0 test s13: 0.7 min, exit 1
+[08:19] GPU1 start  G12 M2+A0 test s42
+[08:19] GPU1 finish G12 M2+A0 test s42: 0.5 min, exit 1
+[08:19] GPU1 start  G12 M2+A0 test s2026
+[08:20] GPU1 finish G12 M2+A0 test s2026: 0.5 min, exit 1
+[08:20] GPU1 start  G12 M0+A0 test s13
+[08:20] GPU0 finish train A1: 2.2 min, exit 1
+[08:20] GPU0 start  G12 M0+A0 test s42
+[08:20] GPU1 finish G12 M0+A0 test s13: 0.5 min, exit 1
+[08:20] GPU1 start  G12 M0+A0 test s2026
+[08:21] GPU0 finish G12 M0+A0 test s42: 0.5 min, exit 1
+[08:21] GPU0 start  G12 M0+A0 dev s13
+[08:21] GPU1 finish G12 M0+A0 test s2026: 0.5 min, exit 1
+[08:21] GPU1 start  G12 M0+A0 dev s42
+[08:21] GPU0 finish G12 M0+A0 dev s13: 0.5 min, exit 1
+[08:21] GPU0 start  G12 M0+A0 dev s2026
+[08:21] GPU1 finish G12 M0+A0 dev s42: 0.5 min, exit 1
+[08:21] GPU1 start  G12 M2+A0 dev s13
+[08:22] GPU0 finish G12 M0+A0 dev s2026: 0.5 min, exit 1
+[08:22] GPU0 start  G12 M2+A0 dev s42
+[08:22] GPU1 finish G12 M2+A0 dev s13: 0.5 min, exit 1
+[08:22] GPU1 start  G12 M2+A0 dev s2026
+[08:22] GPU0 finish G12 M2+A0 dev s42: 0.5 min, exit 1
+[08:22] GPU0 start  G12K3 M2+A0 dev s13
+[08:22] GPU1 finish G12 M2+A0 dev s2026: 0.5 min, exit 1
+[08:22] GPU1 start  G12K3 M2+A0 dev s42
+[08:23] GPU0 finish G12K3 M2+A0 dev s13: 0.5 min, exit 1
+[08:23] GPU0 start  G12K3 M2+A0 dev s2026
+[08:23] GPU1 finish G12K3 M2+A0 dev s42: 0.5 min, exit 1
+[08:23] GPU0 finish G12K3 M2+A0 dev s2026: 0.5 min, exit 1
+[09:34] GPU0 start  train A1
+[09:34] GPU1 start  G12 M2+A0 test s13
+[14:44] GPU0 start  train A1
+[14:44] GPU1 start  G12 M2+A0 test s13
+[17:29] GPU1 finish G12 M2+A0 test s13: 164.5 min, exit 0
+[17:29] GPU1 start  G12 M2+A0 test s42
+[19:52] GPU0 finish train A1: 308.2 min, exit 0
+[19:52] GPU0 start  G12 M2+A0 test s2026
+[20:13] GPU1 finish G12 M2+A0 test s42: 164.7 min, exit 0
+[20:13] GPU1 start  G12 M0+A0 test s13
+[22:38] GPU0 finish G12 M2+A0 test s2026: 165.5 min, exit 0
+[22:38] GPU0 start  G12 M0+A0 test s42
+[22:59] GPU1 finish G12 M0+A0 test s13: 165.8 min, exit 0
+[22:59] GPU1 start  G12 M0+A0 test s2026
+[01:22] GPU0 finish G12 M0+A0 test s42: 164.0 min, exit 0
+[01:40] GPU1 finish G12 M0+A0 test s2026: 161.3 min, exit 0
+[02:01] GPU0 start  G12 M2+A1 test s13
+[02:01] GPU1 start  G12 M2+A1 test s42
+[04:39] GPU1 finish G12 M2+A1 test s42: 157.7 min, exit 0
+[04:39] GPU1 start  G12 M2+A1 test s2026
+[04:44] GPU0 finish G12 M2+A1 test s13: 162.7 min, exit 0
+[04:44] GPU0 start  G12 M0+A1 test s13
+[07:18] GPU1 finish G12 M2+A1 test s2026: 159.7 min, exit 0
+[07:18] GPU1 start  G12 M0+A1 test s42
+[07:42] GPU0 finish G12 M0+A1 test s13: 178.5 min, exit 0
+[07:42] GPU0 start  G12 M0+A1 test s2026
+[10:22] GPU1 finish G12 M0+A1 test s42: 183.8 min, exit 0
+[10:22] GPU1 start  G12 M0+A0 dev s13
+[10:45] GPU0 finish G12 M0+A1 test s2026: 182.3 min, exit 0
+[10:45] GPU0 start  G12 M0+A0 dev s42
+[11:09] GPU1 finish G12 M0+A0 dev s13: 47.0 min, exit 0
+[11:09] GPU1 start  G12 M0+A0 dev s2026
+[11:32] GPU0 finish G12 M0+A0 dev s42: 47.7 min, exit 0
+[11:32] GPU0 start  G12 M2+A0 dev s13
+[11:56] GPU1 finish G12 M0+A0 dev s2026: 47.0 min, exit 0
+[12:15] GPU0 finish G12 M2+A0 dev s13: 43.0 min, exit 0
+[13:34] GPU0 start  G12 M2+A0 dev s42
+[13:34] GPU1 start  G12 M2+A0 dev s2026
+[14:20] GPU0 start  G12 M2+A0 dev s42
+[14:20] GPU1 start  G12 M2+A0 dev s2026
+[15:02] GPU0 finish G12 M2+A0 dev s42: 41.3 min, exit 0
+[15:02] GPU0 start  G12 M0+A1 dev s13
+[15:02] GPU1 finish G12 M2+A0 dev s2026: 42.0 min, exit 0
+[15:02] GPU1 start  G12 M0+A1 dev s42
+[15:48] GPU0 finish G12 M0+A1 dev s13: 46.2 min, exit 0
+[15:48] GPU0 start  G12 M0+A1 dev s2026
+[15:50] GPU1 finish G12 M0+A1 dev s42: 48.0 min, exit 0
+[15:50] GPU1 start  G12 M2+A1 dev s13
+[16:34] GPU0 finish G12 M0+A1 dev s2026: 46.3 min, exit 0
+[16:37] GPU1 finish G12 M2+A1 dev s13: 46.7 min, exit 0
+[16:44] GPU0 start  G12 M2+A1 dev s42
+[16:44] GPU1 start  G12 M2+A1 dev s2026
+[17:28] GPU1 finish G12 M2+A1 dev s2026: 43.5 min, exit 0
+[17:29] GPU0 finish G12 M2+A1 dev s42: 45.0 min, exit 0
