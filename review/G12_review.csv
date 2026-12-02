@@ -1,0 +1,11 @@
+session_id,decision,reason
+G23-T1-01,accept,answer matches TPA-51 on value of improvements or selling interest at market value and right to growing crops and both quotes are from TPA-51
+G23-T1-02,fix,answer is right as per CA-204 and matches illustration (a) but instead of the loose word 'NO' use more precise like 'cannot kept or cannot revoke'
+G23-T2-01,fix,"outcome is right (revision allowed, judgments set aside, suit dismissed) but question should give the case number Civil Revision 126/2018 and date 16-01-2019 so the case is clearly identified"
+G23-T2-02,accept,AED 5723557 with 5% interest and priority of Karachi Port Trust dues and crew wages are both in SHC-140564 quotes
+G23-T3-01,accept,turn 5 needs turn 1 (commission agent keeping principal's goods) and CA-221 agent's lien is the correct section
+G23-T3-02,accept,turn 4 depends on turn 1 (property split across two courts' jurisdiction) and CPC-17 quote supports the answer
+G23-T4-01,accept,section 54 named only in turn 1; the only amendment note in CA-54 is Federal Laws (Revision and Declaration) Ordinance 1981
+G23-T4-02,accept,section 81 named only in turn 1; TPA-81 note says Rep. and subs. by Act No. XX of 1929 which is the only change
+G23-T5-01,accept,corpus has nothing on khula haq mehr family courts or union council reconciliation so abstain is right
+G23-T5-02,accept,no labour law or minimum wage provisions in the corpus so the bot should say I am not sure
